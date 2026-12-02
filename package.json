@@ -11,6 +11,9 @@
     "pbiviz": "pbiviz",
     "start": "pbiviz start",
     "package": "pbiviz package",
+    "e2e:login": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/scripts/start-browser.ps1",
+    "e2e:seed": "npm run package && playwright test -c e2e/playwright.config.ts e2e/specs/seed.spec.ts",
+    "e2e": "npm run package && playwright test -c e2e/playwright.config.ts",
     "lint": "npx eslint .",
     "pretest": "pbiviz package --resources --no-minify --no-pbiviz",
     "test": "karma start",
@@ -40,6 +43,7 @@
     "powerbi-visuals-utils-typeutils": "^7.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.0",
     "@types/d3-array": "^3.2.2",
     "@types/d3-selection": "^3.0.11",
     "@types/d3-shape": "^3.1.8",
@@ -49,6 +53,7 @@
     "eslint": "^10.7.0",
     "eslint-plugin-powerbi-visuals": "^1.1.1",
     "jasmine": "^6.3.0",
+    "jszip": "^3.10.1",
     "karma": "6.4.4",
     "karma-chrome-launcher": "3.2.0",
     "karma-coverage": "2.2.1",
