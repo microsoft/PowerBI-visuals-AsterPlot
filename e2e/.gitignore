@@ -1,0 +1,7 @@
+# Local-only: environment file, generated E2E build, Playwright output, any auth state / browser profiles
+.env
+artifacts/
+test-results/
+playwright-report/
+.auth/
+*.storageState.json
